@@ -1,0 +1,36 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+fastapi = "*"
+uvicorn = "*"
+websockets = "*"
+python-multipart = "*"
+pydantic = "*"
+numpy = "*"
+scipy = "*"
+librosa = "*"
+soundfile = "*"
+torch = "*"
+torchaudio = "*"
+transformers = "*"
+faster-whisper = "*"
+openai-whisper = "*"
+requests = "*"
+aiofiles = "*"
+python-socketio = "*"
+webrtcvad = "*"
+langdetect = "*"
+piper-tts = "*"
+ollama = "*"
+asyncio-mqtt = "*"
+python-dotenv = "*"
+pydub = "*"
+redis = "*"
+
+[dev-packages]
+
+[requires]
+python_version = "3.11"

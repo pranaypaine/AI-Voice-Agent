@@ -1,0 +1,88 @@
+{
+  "api": {
+    "host": "0.0.0.0",
+    "port": 8000,
+    "cors_origins": ["http://localhost:3000", "http://localhost"],
+    "max_file_size": 10485760
+  },
+  "models": {
+    "base_path": "./models",
+    "whisper": {
+      "model_size": "base",
+      "cache_dir": "./models/whisper"
+    },
+    "ollama": {
+      "host": "http://localhost:11434",
+      "default_model": "llama3.1",
+      "indic_model": "indic-llama",
+      "max_tokens": 512,
+      "temperature": 0.7
+    },
+    "piper": {
+      "model_dir": "./models/piper",
+      "voices": {
+        "hi": "hi_IN-female-medium",
+        "ta": "ta_IN-female-medium",
+        "en": "en_US-amy-medium"
+      }
+    },
+    "indic_tts": {
+      "model_dir": "./models/indic-tts",
+      "voices": {
+        "hi": "female_hi",
+        "pa": "female_pa", 
+        "ta": "female_ta",
+        "bn": "female_bn"
+      }
+    }
+  },
+  "audio": {
+    "sample_rate": 16000,
+    "channels": 1,
+    "chunk_size": 1024,
+    "vad_aggressiveness": 2,
+    "supported_formats": ["wav", "mp3", "webm", "ogg"]
+  },
+  "languages": {
+    "supported": ["hi", "pa", "ta", "bn", "en"],
+    "default": "auto",
+    "auto_detect": true,
+    "language_models": {
+      "hi": {
+        "stt": "whisper",
+        "llm": "indic-llama",
+        "tts": "indic_tts"
+      },
+      "pa": {
+        "stt": "indic_stt",
+        "llm": "indic-llama",
+        "tts": "indic_tts"
+      },
+      "ta": {
+        "stt": "whisper",
+        "llm": "indic-llama", 
+        "tts": "piper"
+      },
+      "bn": {
+        "stt": "indic_stt",
+        "llm": "indic-llama",
+        "tts": "indic_tts"
+      },
+      "en": {
+        "stt": "whisper",
+        "llm": "llama3.1",
+        "tts": "piper"
+      }
+    }
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    "file": "./logs/app.log"
+  },
+  "session": {
+    "max_age_hours": 24,
+    "cleanup_interval_minutes": 60,
+    "max_messages_per_session": 50
+  }
+}

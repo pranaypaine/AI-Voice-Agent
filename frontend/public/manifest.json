@@ -1,0 +1,16 @@
+{
+  "short_name": "AI Voice",
+  "name": "AI Voice Agent",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#111827",
+  "background_color": "#111827",
+  "description": "Real-time multilingual AI voice assistant"
+}
